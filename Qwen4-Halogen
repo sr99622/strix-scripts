@@ -1,0 +1,7 @@
+podman run --rm -p 8731:8731 \
+  --device /dev/kfd --device /dev/dri --group-add keep-groups \
+  --ipc=host --ulimit memlock=-1:-1 \
+  -e HALOGEN_CHECKPOINT=/models/qwen4-35b-a3b-ht4.hgn \
+  -v ~/halogen-models-qwen4:/models:ro \
+  -v ~/halogen-models-qwen4/tokenizer:/tokenizer:ro \
+  ghcr.io/peonist-ai/halogen-flash-server:0.24.2
