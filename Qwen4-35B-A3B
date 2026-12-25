@@ -1,0 +1,35 @@
+#!/usr/bin/env fish
+
+argparse 'port=' 'ctx-size=' -- $argv
+or exit 1
+
+set -l port 9931
+if set -q _flag_port
+    set port $_flag_port
+end
+
+set -l ctx_size 262144
+if set -q _flag_ctx_size
+    set ctx_size $_flag_ctx_size
+end
+
+set -lx LLAMA_CACHE "$HOME/Projects/llama.cpp/bitlamas/Qwen4-35B-A3B-GGUF"
+
+"$HOME/Projects/llama.cpp/build/bin/llama-server" \
+    -hf bitlamas/Qwen4-35B-A3B-GGUF:Q8_0 \
+    -c "$ctx_size" \
+    -ub 1024 \
+    -ngl 99 \
+    -fa on \
+    -ctk f16 \
+    -ctv f16 \
+    -lm none \
+    -lzm on \
+    --jinja \
+    --spec-type ngram-mod \
+    --spec-ngram-mod-n-min 16 \
+    --spec-ngram-mod-n-max 128 \
+    --spec-ngram-mod-n-match 48 \
+    --host 0.0.0.0 --port "$port" \
+    --alias "Qwen4-35B-A3B-GGUF"
+
